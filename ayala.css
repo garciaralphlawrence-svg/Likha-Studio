@@ -98,3 +98,4 @@
   .ay-bars i { transform: none; }
   .ay-rows i { opacity: .8; }
 }
+.ay-sub { font-family: var(--head); font-style: italic; color: var(--gold-2); font-size: 1rem; margin-top: -4px; }

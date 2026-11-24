@@ -112,7 +112,7 @@
     'Yes. Ralph is a **BS Data Science (Cum Laude)** graduate and does **research and analytics**: survey design and analysis, thesis and research data analysis, statistical tests, and predictive analytics, explained in plain words.');
 
   add(['ayala', 'ayala malls', 'ayala corporation', 'internship', 'intern', 'corporate experience', 'work experience', 'experience', 'saan ka nag intern', 'where did you work'],
-    'Ralph completed a **500-hour internship at the Ayala Malls main office** (Ayala Corporation) with the **leasing and data teams**. He automated repetitive tasks with Python, processed and organized data for business reporting, and helped find process improvements. [See it](' + home + '#ayala)');
+    'Ralph completed a **500-hour internship at the Ayala Malls main office** (Ayala Corporation) with the **leasing and data teams**. In leasing he **talked with clients and helped handle leasing deals**. He also automated repetitive tasks with Python, processed and organized data for business reporting, and helped find process improvements. [See it](' + home + '#ayala)');
   add(['retail', 'store', 'shop', 'pos', 'point of sale', 'stock', 'inventory system', 'furniture', 'orders', 'delivery', 'online catalog', 'surplus'],
     'Yes. Likha Studio builds **retail and operations tools**: inventory and stock tracking, POS and daily sales records, online product catalogs, and order and delivery tracking. Ralph also runs the operations of **The Surplus Family**, an imported furniture business in Mandaluyong. [See it](' + home + '#surplus)');
 
