@@ -1,0 +1,100 @@
+/* ===== Ayala corporate experience — motion section ===== */
+.ay { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+
+/* photo with gold frame corners + clip reveal + parallax */
+.ay-photo { position: relative; margin: 0; padding: 14px; }
+@media (min-width: 901px) { .ay-photo { position: sticky; top: 96px; } }
+.ay-img { border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: var(--shadow); background: #12040a; }
+.ay-img img { width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: 50% 14%; clip-path: inset(100% 0 0 0); transform: scale(1.18); transition: clip-path 1.5s var(--ease) .1s, transform 2.2s var(--ease) .1s; will-change: transform; }
+.ay-photo.in .ay-img img { clip-path: inset(0 0 0 0); transform: scale(1.04) translateY(var(--ay-par, 0px)); }
+.ay-corner { position: absolute; width: 64px; height: 64px; pointer-events: none; }
+.ay-corner::before, .ay-corner::after { content: ""; position: absolute; background: var(--gold-grad); transition: transform 1.1s var(--ease) .9s; }
+.ay-corner::before { height: 2px; width: 100%; transform: scaleX(0); }
+.ay-corner::after { width: 2px; height: 100%; transform: scaleY(0); }
+.ay-corner.tl { top: 0; left: 0; } .ay-corner.tl::before, .ay-corner.tl::after { top: 0; left: 0; transform-origin: left top; }
+.ay-corner.br { right: 0; bottom: 34px; } .ay-corner.br::before { bottom: 0; right: 0; transform-origin: right; } .ay-corner.br::after { bottom: 0; right: 0; transform-origin: bottom; }
+.ay-photo.in .ay-corner::before, .ay-photo.in .ay-corner::after { transform: none; }
+.ay-chip { position: absolute; left: -6px; top: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font-size: .74rem; font-weight: 500; color: var(--bg-deep); background: var(--gold-grad); box-shadow: 0 14px 30px -12px rgba(0,0,0,.7); opacity: 0; transform: translateX(-20px); transition: opacity .8s var(--ease) 1.2s, transform .8s var(--ease) 1.2s; }
+.ay-photo.in .ay-chip { opacity: 1; transform: none; animation: ayFloat 5s ease-in-out 2s infinite; }
+@keyframes ayFloat { 50% { translate: 0 -8px; } }
+.ay-photo figcaption { margin-top: 14px; font-size: .78rem; letter-spacing: .04em; color: var(--muted); text-align: center; }
+
+/* role card with animated ring */
+.ay-side { display: grid; gap: 18px; }
+.ay-card { display: flex; align-items: center; gap: 24px; padding: 22px 24px; border-radius: 18px; background: linear-gradient(160deg, rgba(58,13,24,.6), rgba(29,7,15,.5)); border: 1px solid var(--line-2); }
+.ay-ring { position: relative; width: 118px; height: 118px; flex: none; }
+.ay-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ay-ring circle { fill: none; stroke-width: 5; }
+.ay-ring .trk { stroke: rgba(232,199,138,.14); }
+.ay-ring .prog { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 2.2s var(--ease) .3s; filter: drop-shadow(0 0 6px rgba(232,199,138,.45)); }
+.ay-card.in .ay-ring .prog { stroke-dashoffset: 0; }
+.ay-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
+.ay-num b { font-family: var(--head); font-size: 2rem; font-weight: 600; color: #fff6f0; }
+.ay-num small { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+.ay-role { display: grid; gap: 8px; justify-items: start; }
+.ay-role h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+.ay-org { color: var(--text-2); font-size: .92rem; }
+
+/* motion graphic: data → python → report */
+.ay-flow { display: grid; grid-template-columns: 1fr 34px 1.25fr 34px 1fr; align-items: stretch; padding: 18px; border-radius: 18px; background: #12040a; border: 1px solid var(--line); }
+.ay-node { display: grid; grid-template-rows: auto 1fr; gap: 10px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); min-height: 132px; }
+.ay-lbl { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.ay-rows { display: grid; gap: 6px; align-content: start; overflow: hidden; }
+.ay-rows i { display: block; height: 8px; border-radius: 3px; background: linear-gradient(90deg, rgba(232,199,138,.5) 0 22%, transparent 22% 26%, rgba(247,233,236,.22) 26% 70%, transparent 70% 74%, rgba(247,233,236,.14) 74%); opacity: .25; }
+.ay-flow.play .ay-rows i { animation: ayRow 3.6s var(--ease) infinite; }
+.ay-rows i:nth-child(2) { animation-delay: .25s !important; } .ay-rows i:nth-child(3) { animation-delay: .5s !important; } .ay-rows i:nth-child(4) { animation-delay: .75s !important; } .ay-rows i:nth-child(5) { animation-delay: 1s !important; } .ay-rows i:nth-child(6) { animation-delay: 1.25s !important; }
+@keyframes ayRow { 0% { opacity: .25; transform: none; } 15% { opacity: 1; } 45% { opacity: 1; transform: translateX(0); } 60% { opacity: 0; transform: translateX(30px); } 61%, 100% { opacity: .25; transform: none; } }
+.ay-link { position: relative; display: flex; align-items: center; }
+.ay-link::before { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; border-top: 1px dashed var(--line-2); }
+.ay-link span { position: absolute; left: 4px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); opacity: 0; }
+.ay-flow.play .ay-link span { animation: ayDot 1.8s linear infinite; }
+.ay-flow.play .ay-link:nth-of-type(4) span { animation-delay: .9s; }
+@keyframes ayDot { 0% { left: 4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+.ay-code { margin: 0; font: 400 .74rem/1.7 ui-monospace, 'Cascadia Code', Consolas, monospace; color: var(--text-2); white-space: pre; overflow: hidden; }
+.ay-code .k { color: var(--rose); } .ay-code .f { color: var(--gold); }
+.ay-code code { display: block; clip-path: inset(0 100% 0 0); }
+.ay-flow.play .ay-code code { animation: ayType 3.6s steps(28) infinite; }
+@keyframes ayType { 0% { clip-path: inset(0 100% 0 0); } 55%, 90% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 0); opacity: .4; } }
+.ay-code .cur { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--gold); animation: ayBlink 1s steps(1) infinite; }
+@keyframes ayBlink { 50% { opacity: 0; } }
+.ay-bars { display: flex; align-items: flex-end; gap: 6px; height: 100%; min-height: 70px; padding-top: 6px; border-bottom: 1px solid var(--line-2); }
+.ay-bars i { flex: 1; height: var(--h); border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--gold-2), var(--gold-3)); transform: scaleY(.08); transform-origin: bottom; }
+.ay-flow.play .ay-bars i { animation: ayBar 3.6s var(--ease) infinite; }
+.ay-bars i:nth-child(2) { animation-delay: .12s !important; } .ay-bars i:nth-child(3) { animation-delay: .24s !important; } .ay-bars i:nth-child(4) { animation-delay: .36s !important; } .ay-bars i:nth-child(5) { animation-delay: .48s !important; }
+@keyframes ayBar { 0%, 40% { transform: scaleY(.08); } 62%, 90% { transform: scaleY(1); } 100% { transform: scaleY(.08); } }
+
+/* bullets */
+.ay-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ay-list li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2); transition: border-color .4s, transform .4s var(--ease); }
+.ay-list li:hover { border-color: var(--line-2); transform: translateX(4px); }
+.ay-list li > i { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--gold); background: rgba(232,199,138,.08); border: 1px solid var(--line); }
+.ay-list span { color: var(--text-2); font-size: .93rem; }
+.ay-list b { color: #fff6f0; font-weight: 500; }
+.ay-bridge { color: var(--text-2); font-size: .95rem; padding-left: 16px; border-left: 2px solid var(--gold-3); }
+.ay-bridge b { color: var(--gold-2); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .ay { grid-template-columns: 1fr; }
+  .ay-photo { max-width: 440px; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 640px) {
+  .ay-card { flex-direction: column; align-items: flex-start; }
+  .ay-flow { grid-template-columns: 1fr; gap: 0; padding: 14px; }
+  .ay-link { height: 26px; justify-content: center; }
+  .ay-link::before { left: 50%; right: auto; top: 4px; bottom: 4px; border-top: 0; border-left: 1px dashed var(--line-2); }
+  .ay-link span { left: calc(50% - 4px); top: 4px; }
+  .ay-flow.play .ay-link span { animation-name: ayDotV; }
+  @keyframes ayDotV { 0% { top: 2px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }
+  .ay-node { min-height: 0; }
+  .ay-bars { min-height: 64px; }
+  .ay-chip { left: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ay-img img { clip-path: none !important; transform: none !important; transition: none; }
+  .ay-corner::before, .ay-corner::after { transform: none !important; }
+  .ay-chip { opacity: 1; transform: none; }
+  .ay-ring .prog { stroke-dashoffset: 0; transition: none; }
+  .ay-code code { clip-path: none !important; }
+  .ay-bars i { transform: none; }
+  .ay-rows i { opacity: .8; }
+}
