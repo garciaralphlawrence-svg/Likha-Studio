@@ -103,7 +103,10 @@
     'You see a working preview before the full build, and revisions are included.');
 
   add(['secure', 'security', 'safe', 'hack', 'is it safe', 'privacy', 'data privacy'],
-    'Security is built in: sites run on HTTPS, no secret keys are ever put in the website code, logins use hashed passwords, and your data stays yours.');
+    'Security is built in: sites run on HTTPS, no secret keys are ever put in the website code, logins use hashed passwords, and your data stays yours. Sites can also be checked every hour by the 24/7 Watch in Likha HQ. [See how](' + home + '#ai-team)');
+
+  add(['ai team', 'likha hq', 'your ai team', 'ai workers', 'ai agents', 'ai agent', 'claude code', '24/7 monitoring', 'monitoring', 'website monitoring', 'uptime', 'is my website watched', 'bantay', 'security guard', 'who checks my website', 'what if my website goes down', 'site down', 'website care', 'care plan', 'binabantayan', 'may nagbabantay ba'],
+    '**Likha HQ** is Ralph\'s own AI operations office: a live 3D office where each of the **22 websites** he manages has its own AI worker (built with Claude Code), **23 AI workers** in all, including **Bantay**, the security guard.\n- **24/7 Watch:** every hour, every website is checked automatically, even when Ralph\'s computer is off: online and speed, HTTPS, security policy, leaked passwords or keys, exposed private files, login-only pages, new trackers, new personal data, unexpected changes and broken links\n- **If something is wrong:** the desk lights red or amber with a suggested fix in plain words, and **nothing changes on a live site until it is approved**\n\nYour website can be watched the same way as part of website care. Ask for a [free quote](' + home + '#contact). [See Likha HQ](' + home + '#ai-team)');
 
   add(['iso', 'iso 21001', 'audit', 'internal audit', 'risk register', 'accreditation', 'audit ready', 'compliance', 'privacy impact assessment', 'pia', 'data privacy act', 'npc'],
     'Yes. Likha Studio builds **quality and compliance tools**: ISO 9001 and ISO 21001 quality systems, risk registers, internal audit tools, document control, and **Privacy Impact Assessments** for the Data Privacy Act. Ralph built these for a medical center. [See the hospital system](' + home + '#hospital)');

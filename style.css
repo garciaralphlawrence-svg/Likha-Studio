@@ -62,8 +62,11 @@ strong, b { font-weight: 600; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 600; font-size: 1.3rem; color: #fff6f0; }
 .logo img { animation: spin 30s linear infinite; }
 .logo em { font-style: italic; font-weight: 500; color: var(--gold); }
-.nav-links { display: flex; gap: 26px; margin-left: auto; font-size: .88rem; color: var(--text-2); letter-spacing: .02em; }
-.nav-links a { position: relative; transition: color .3s; }
+.nav-links { display: flex; gap: clamp(14px, 1.6vw, 24px); margin-left: auto; font-size: .88rem; color: var(--text-2); letter-spacing: .02em; }
+.nav-links a { position: relative; white-space: nowrap; transition: color .3s; }
+.logo, .nav-cta { white-space: nowrap; flex: none; }
+@media (min-width: 901px) and (max-width: 1240px) { .nav-inner { gap: 18px; } .nav-links { font-size: .8rem; gap: 13px; } .nav-cta { padding-inline: 16px; } }
+@media (min-width: 901px) and (max-width: 1010px) { .nav-cta { display: none; } }
 .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--gold-grad); transform: scaleX(0); transition: transform .4s var(--ease); }
 .nav-links a:hover, .nav-links a.active { color: var(--gold-2); }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }

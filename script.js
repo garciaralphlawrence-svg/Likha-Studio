@@ -59,6 +59,7 @@ const FAQ = [
   ['Is there a monthly fee?', 'Most websites can run on free hosting. Systems with logins and a database may need a small hosting fee, which I explain in the quote.'],
   ['How long does it take?', 'A website takes about 1 to 2 weeks and a business system about 3 to 6 weeks. You see a working preview within the first few days.'],
   ['Can I see the hospital system live?', 'No. It is a private system used inside the hospital, so I show it with screenshots. I can build the same kind of tools for your organization.'],
+  ['Can you keep watch over my website after launch?', 'Yes. Every site I build or maintain can be watched around the clock by its own AI worker in Likha HQ, with automatic security checks every hour. If something is wrong, you get a suggested fix, and nothing changes on your live site until it is approved.'],
   ['Do you work with clients abroad?', 'Yes. I work with clients in the Philippines and the US.'],
 ];
 
