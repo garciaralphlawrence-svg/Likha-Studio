@@ -236,3 +236,9 @@ onScroll();
   const fromHash = () => { const h = location.hash.slice(1); if (h === 'school' || h === 'hospital') { show(h); document.getElementById('systems').scrollIntoView(); } };
   addEventListener('hashchange', fromHash); fromHash();
 })();
+
+// Background videos (e.g. The Surplus Family): download and play only when scrolled into view.
+document.querySelectorAll('video.inview-play').forEach(v => {
+  v.muted = true;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: '200px 0px' }).observe(v);
+});
